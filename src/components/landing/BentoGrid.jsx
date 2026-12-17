@@ -1,6 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { useLanguage } from "../LanguageContext";
+import { SHOW_IMM_2026 } from "@/config/features";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -42,7 +43,7 @@ export default function BentoGrid() {
   const { t } = useLanguage();
   
   return (
-    <section id="solutions" className="relative pt-32 pb-20 px-6 bg-[#0a0e27]">
+    <section id="solutions" className={`relative ${SHOW_IMM_2026 ? "pt-32" : "pt-40 lg:pt-44"} pb-20 px-6 bg-[#0a0e27]`}>
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -116,13 +117,15 @@ export default function BentoGrid() {
               {t("Smart Displays", "Smart Displays")}
               <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7"/></svg>
             </a>
-            <a
-              href="/DigitalizareIMM"
-              className="group px-7 py-3 bg-white/10 hover:bg-white/20 border border-white/20 hover:border-white/40 text-white font-semibold rounded-full transition-all duration-300 flex items-center gap-2 text-sm backdrop-blur-sm"
-            >
-              {t("SME Digitalization 2026", "Digitalizare IMM 2026")}
-              <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7"/></svg>
-            </a>
+            {SHOW_IMM_2026 && (
+              <a
+                href="/DigitalizareIMM"
+                className="group px-7 py-3 bg-white/10 hover:bg-white/20 border border-white/20 hover:border-white/40 text-white font-semibold rounded-full transition-all duration-300 flex items-center gap-2 text-sm backdrop-blur-sm"
+              >
+                {t("SME Digitalization 2026", "Digitalizare IMM 2026")}
+                <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7"/></svg>
+              </a>
+            )}
           </div>
         </motion.div>
 
@@ -135,7 +138,7 @@ export default function BentoGrid() {
             image="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80"
           >
             <h3 className="text-2xl font-bold text-white mb-2">{t("CRM Dashboards", "Dashboard-uri CRM")}</h3>
-            <p className="text-gray-300 text-sm">{t("Real-time analytics and customer insights", "Analize în timp real și insights clienți")}</p>
+            <p className="text-gray-300 text-sm">{t("Real-time analytics and customer insights", "Analize în timp real și date despre clienți")}</p>
           </GlassCard>
 
           {/* Team Collaboration */}

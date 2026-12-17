@@ -52,14 +52,19 @@ import Displays from './pages/Displays';
 import PrezentarePontaj from './pages/PrezentarePontaj';
 import DigitalizareIMM from './pages/DigitalizareIMM';
 import Admin from './pages/Admin';
+import { SHOW_IMM_2026 } from './config/features';
 
 export const PAGES = {
     "Home": Home,
     "displays": Displays,
     "smartpontaj": PrezentarePontaj,
     "PrezentarePontaj": PrezentarePontaj,
-    "DigitalizareIMM": DigitalizareIMM,
-    "digitalizare-imm-2026": DigitalizareIMM,
+    ...(SHOW_IMM_2026
+        ? {
+            "DigitalizareIMM": DigitalizareIMM,
+            "digitalizare-imm-2026": DigitalizareIMM,
+          }
+        : {}),
     "admin": Admin,
 }
 

@@ -1,35 +1,46 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Search, Pencil, Code2, Rocket } from "lucide-react";
+import { useLanguage } from "../LanguageContext";
 
 const steps = [
   {
     icon: Search,
     num: "01",
-    title: "Discovery",
-    desc: "We dive deep into your business goals, user needs, and technical requirements to map the perfect solution.",
+    titleEn: "Discovery",
+    titleRo: "Analiză",
+    descEn: "We dive deep into your business goals, user needs, and technical requirements to map the perfect solution.",
+    descRo: "Analizăm în detaliu obiectivele afacerii tale, nevoile utilizatorilor și cerințele tehnice pentru a contura soluția potrivită.",
   },
   {
     icon: Pencil,
     num: "02",
-    title: "Design",
-    desc: "Our designers craft pixel-perfect interfaces and user experiences that delight your customers.",
+    titleEn: "Design",
+    titleRo: "Design",
+    descEn: "We craft pixel-perfect interfaces and user experiences that delight your customers.",
+    descRo: "Creăm interfețe moderne și experiențe de utilizare intuitive care îți încântă clienții.",
   },
   {
     icon: Code2,
     num: "03",
-    title: "Development",
-    desc: "Agile development with weekly sprints, continuous integration, and transparent communication.",
+    titleEn: "Development",
+    titleRo: "Dezvoltare",
+    descEn: "Agile development with weekly sprints, continuous integration, and transparent communication.",
+    descRo: "Dezvoltare agilă cu livrări săptămânale, integrare continuă și comunicare transparentă.",
   },
   {
     icon: Rocket,
     num: "04",
-    title: "Launch & Scale",
-    desc: "We deploy, monitor, and iterate — ensuring your product grows seamlessly with your business.",
+    titleEn: "Launch & Scale",
+    titleRo: "Lansare & Scalare",
+    descEn: "We deploy, monitor, and iterate — ensuring your product grows seamlessly with your business.",
+    descRo: "Lansăm, monitorizăm și optimizăm continuu — asigurându-ne că produsul tău crește odată cu afacerea ta.",
   },
 ];
 
 export default function ProcessSection() {
+  const { t } = useLanguage();
+
   return (
     <section id="process" className="relative py-32 px-6 bg-[#0a0e27]">
       <div className="max-w-7xl mx-auto">
@@ -41,13 +52,16 @@ export default function ProcessSection() {
           className="text-center mb-16"
         >
           <span className="text-gray-400 text-sm font-semibold tracking-widest uppercase">
-            How We Work
+            {t("How We Work", "Cum lucrăm")}
           </span>
           <h2 className="text-4xl sm:text-5xl font-bold text-white mt-3">
-            Our Process
+            {t("Our Process", "Procesul nostru")}
           </h2>
           <p className="text-gray-400 mt-4 max-w-2xl mx-auto text-lg">
-            A proven methodology that delivers results on time, every time
+            {t(
+              "A proven methodology that delivers results on time, every time",
+              "O metodologie dovedită care livrează rezultate la timp, de fiecare dată"
+            )}
           </p>
         </motion.div>
 
@@ -68,8 +82,8 @@ export default function ProcessSection() {
                 <div className="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center mb-5">
                   <step.icon className="w-6 h-6 text-gray-300" />
                 </div>
-                <h3 className="text-xl font-semibold text-white mb-3">{step.title}</h3>
-                <p className="text-gray-400 text-sm leading-relaxed">{step.desc}</p>
+                <h3 className="text-xl font-semibold text-white mb-3">{t(step.titleEn, step.titleRo)}</h3>
+                <p className="text-gray-400 text-sm leading-relaxed">{t(step.descEn, step.descRo)}</p>
               </div>
 
               {/* Connector line for desktop */}

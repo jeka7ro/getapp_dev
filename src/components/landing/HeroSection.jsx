@@ -100,7 +100,7 @@ export default function HeroSection() {
               { value: "120+", label: t("Projects Delivered", "Proiecte livrate") },
               { value: "98%", label: t("Client Satisfaction", "Satisfacție clienți") },
               { value: "8+", label: t("Years Experience", "Ani experiență") },
-              { value: "40+", label: t("Team Members", "Membrii echipă") },
+              { value: "40+", label: t("Team Members", "Membri echipă") },
             ].map((stat) => (
               <div key={stat.label} className="text-center">
                 <div className="text-3xl sm:text-4xl font-bold text-white">{stat.value}</div>

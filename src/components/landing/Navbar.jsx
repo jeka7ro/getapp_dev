@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Menu, X, Globe } from "lucide-react";
 import { useLanguage } from "../LanguageContext";
+import { SHOW_IMM_2026 } from "@/config/features";
 
 export default function Navbar() {
   const { language, toggleLanguage, t } = useLanguage();
@@ -28,9 +29,13 @@ export default function Navbar() {
     { 
       en: "Solutions", 
       ro: "Soluții",
-      sublinks: [
-        { en: "SME Digitalization 2026", ro: "Digitalizare IMM 2026", href: "/DigitalizareIMM" }
-      ]
+      ...(SHOW_IMM_2026
+        ? {
+            sublinks: [
+              { en: "SME Digitalization 2026", ro: "Digitalizare IMM 2026", href: "/DigitalizareIMM" }
+            ]
+          }
+        : {})
     },
     { en: "Process", ro: "Proces" },
     { en: "Testimonials", ro: "Testimoniale" },

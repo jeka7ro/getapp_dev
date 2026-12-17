@@ -3,6 +3,7 @@ import './PrezentarePontaj.css';
 import Navbar from "@/components/landing/Navbar";
 import CTAFooter from "@/components/landing/CTAFooter";
 import { useLanguage, LanguageProvider } from "@/components/LanguageContext";
+import { SHOW_IMM_2026 } from "@/config/features";
 
 function PrezentarePontajContent() {
     const { t } = useLanguage();
@@ -165,6 +166,7 @@ function PrezentarePontajContent() {
             </div>
 
             {/* Slide 8: Digitalizare PNRR 2026 */}
+            {SHOW_IMM_2026 && (
             <div className="slide">
                 <span className="badge primary-badge">{t("State Funding & Grants", "Finanțare de Stat & PNRR")}</span>
                 <h2>{t("SME Digitalization Project 2026", "Proiectul de Digitalizare IMM 2026")}</h2>
@@ -185,6 +187,7 @@ function PrezentarePontajContent() {
                 </div>
                 <div className="footer"><span>GetApp.ro</span><span>{t("Digitalization Project 2026", "Proiect Digitalizare 2026")}</span></div>
             </div>
+            )}
 
             {/* Slide 9: Concluzie */}
             <div className="slide">

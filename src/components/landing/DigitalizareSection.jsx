@@ -27,8 +27,8 @@ export default function DigitalizareSection() {
             </h2>
             <p className="text-lg text-gray-400 mb-8">
               {t(
-                "Access up to €100,000 in non-refundable funds to digitally transform your business. We are a specialized IT company building custom software, ERPs, CRMs, and web platforms eligible for the program.",
-                "Accesează fonduri nerambursabile pentru transformarea digitală a afacerii tale. Suntem o companie IT specializată în dezvoltare software la comandă, implementare ERP, CRM și platforme web eligibile pentru programul de Digitalizare IMM."
+                "Access up to €100,000 in non-refundable funds to digitally transform your business. We offer custom software development services, ERPs, CRMs, and web platforms eligible for the program.",
+                "Accesează fonduri nerambursabile pentru transformarea digitală a afacerii tale. Oferim servicii de dezvoltare software la comandă, implementare ERP, CRM și platforme web eligibile pentru programul de Digitalizare IMM."
               )}
             </p>
             <ul className="space-y-4 mb-8">
